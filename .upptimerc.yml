@@ -14,10 +14,47 @@ sites:
 status-website:
   cname: status.hacksemble.com
   name: Hacksemble status
+  theme: night
+  logoUrl: https://www.hacksemble.com/logo-mark.png
+  favicon: https://www.hacksemble.com/favicon.png
   introTitle: "Hacksemble status"
-  introMessage: "Checks run every five minutes. If something is down, we post it here."
+  introMessage: "Live status of the Hacksemble platform. Checks run every five minutes, and any outage is posted here. Questions: support@hacksemble.com"
   navbar:
     - title: Status
       href: /
     - title: Hacksemble
       href: https://www.hacksemble.com
+    - title: Contact
+      href: mailto:support@hacksemble.com
+  css: |
+    :root {
+      --hs-navy: oklch(0.16 0.06 262);
+      --hs-card: oklch(0.2 0.05 262);
+      --hs-nav: oklch(0.24 0.05 262);
+      --hs-border: oklch(0.3 0.045 262);
+      --hs-text: oklch(0.98 0.005 250);
+      --hs-muted: oklch(0.78 0.02 255);
+      --hs-cyan: oklch(0.85 0.15 195);
+      --hs-up: oklch(0.75 0.17 155);
+      --hs-down: oklch(0.65 0.2 25);
+      --hs-warn: oklch(0.8 0.16 85);
+    }
+    html, body { background: var(--hs-navy); color: var(--hs-text); }
+    nav { background: var(--hs-nav); border-bottom: 1px solid var(--hs-border); }
+    nav a { color: var(--hs-muted); }
+    nav a:hover, nav a[aria-current] { color: var(--hs-cyan); }
+    main h1, main h2, main h3 { color: var(--hs-text); font-weight: 600; letter-spacing: 0.01em; }
+    main p, main label { color: var(--hs-muted); }
+    main a { color: var(--hs-cyan); }
+    article {
+      background: var(--hs-card);
+      border: 1px solid var(--hs-border);
+      border-left: 4px solid var(--hs-up);
+      border-radius: 8px;
+      box-shadow: none;
+    }
+    article.down { border-left-color: var(--hs-down); }
+    article.degraded { border-left-color: var(--hs-warn); }
+    article svg { opacity: 0.28; }
+    footer, footer p, footer a { color: var(--hs-muted); font-size: 0.85rem; }
+    footer a { color: var(--hs-cyan); }
