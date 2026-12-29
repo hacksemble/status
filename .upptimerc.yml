@@ -35,7 +35,7 @@ status-website:
       --hs-text: oklch(0.98 0.005 250);
       --hs-muted: oklch(0.78 0.02 255);
       --hs-cyan: oklch(0.85 0.15 195);
-      --hs-up: oklch(0.75 0.17 155);
+      --hs-up: oklch(0.55 0.12 155);
       --hs-down: oklch(0.65 0.2 25);
       --hs-warn: oklch(0.8 0.16 85);
     }
@@ -46,15 +46,15 @@ status-website:
     main h1, main h2, main h3 { color: var(--hs-text); font-weight: 600; letter-spacing: 0.01em; }
     main p, main label { color: var(--hs-muted); }
     main a { color: var(--hs-cyan); }
-    article {
+    main article, main article.up, main article.down, main article.degraded {
       background: var(--hs-card);
-      border: 1px solid var(--hs-border);
-      border-left: 4px solid var(--hs-up);
+      border: 1px solid var(--hs-border) !important;
       border-radius: 8px;
       box-shadow: none;
     }
-    article.down { border-left-color: var(--hs-down); }
-    article.degraded { border-left-color: var(--hs-warn); }
-    article svg { opacity: 0.28; }
+    main > article.up { border-color: var(--hs-up) !important; }
+    main > article.down, section article.down { border-color: var(--hs-down) !important; }
+    main > article.degraded, section article.degraded { border-color: var(--hs-warn) !important; }
+    article svg, article canvas, article img[src*="graph"], article img[src*="response"] { opacity: 0.22; }
     footer, footer p, footer a { color: var(--hs-muted); font-size: 0.85rem; }
     footer a { color: var(--hs-cyan); }
